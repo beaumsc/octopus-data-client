@@ -23,7 +23,7 @@ export_rates = {
 }
 
 
-def tariff_name_from_time(interval_start: datetime) -> FluxTariffName:
+def flux_tariff_name_from_time(interval_start: datetime) -> FluxTariffName:
     # tariff is based on localtime, not UTC
     if interval_start.tzinfo is not None:
         raise ValueError("expecting naive datetime which will be interpreted as UTC")

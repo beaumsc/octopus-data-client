@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 
 import db_client as DB
 from datetime_util import to_utc
-from octopus_tariff import export_rates, meg_tariff, tariff_name_from_time
+from octopus_tariff import export_rates, flux_tariff_name_from_time, meg_tariff
 
 LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
 logging.basicConfig(level=LOG_LEVEL)
@@ -62,7 +62,7 @@ def group_by_day_and_tariff(table_class: DB.Import | DB.Export) -> dict[str, dic
         day_key = r.interval_start.strftime("%Y-%m-%d")
 
         # Accumulate energy_kwh against each tariff (kWh)
-        tariff_name = tariff_name_from_time(r.interval_start)
+        tariff_name = flux_tariff_name_from_time(r.interval_start)
         day_result = results[day_key]
         day_result[tariff_name] = day_result.get(tariff_name, 0) + r.energy_kwh
     return results
