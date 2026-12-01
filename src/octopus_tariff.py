@@ -40,8 +40,8 @@ def octopus_go_tariff_name_from_time(interval_start: datetime) -> FluxTariffName
     if interval_start.tzinfo is not None:
         raise ValueError("expecting naive datetime which will be interpreted as UTC")
     interval_start = to_local(interval_start.replace(tzinfo=UTC))
-    # Octopus Go - Off-peak tariff is 00:30 to 05:30
+    # Octopus Go - night rate tariff is 00:30 to 05:30, else day rate
     minutes_since_midnight = interval_start.hour * 60 + interval_start.minute
     if minutes_since_midnight >= 30 and minutes_since_midnight < (5 * 60 + 30):
-        return "OFF-PEAK"
-    return "PEAK"
+        return "NIGHT"
+    return "DAY"
