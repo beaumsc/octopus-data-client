@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Literal
 
 from datetime_util import to_local
@@ -26,8 +26,8 @@ export_rates = {
 def tariff_name_from_time(interval_start: datetime) -> FluxTariffName:
     # tariff is based on localtime, not UTC
     if interval_start.tzinfo is not None:
-        raise ValueError("expecting naive datetime to be interpreted as UTC")
-    interval_start = to_local(interval_start.replace(tzinfo=timezone.utc))
+        raise ValueError("expecting naive datetime which will be interpreted as UTC")
+    interval_start = to_local(interval_start.replace(tzinfo=UTC))
     if interval_start.hour >= 2 and interval_start.hour < 5:
         return "FLUX"
     if interval_start.hour >= 16 and interval_start.hour < 19:

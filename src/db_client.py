@@ -1,7 +1,7 @@
 import atexit
 import logging
-from datetime import datetime
-from typing import Generator
+from collections.abc import Generator
+from datetime import UTC, datetime
 
 import sqlalchemy as sa
 from sqlalchemy.orm import declarative_base, sessionmaker
@@ -46,7 +46,7 @@ def interval_start_from_most_recent_record(
             .limit(1)
             .one()
         )
-        return result[0]
+        return result[0].replace(tzinfo=UTC)
     except sa.exc.NoResultFound:
         pass
 
@@ -65,8 +65,7 @@ def get_meter_data(
     except sa.exc.NoResultFound:
         log.warning("No records found in the table %s.", table_class.__tablename__)
         return
-    for r in results:
-        yield r
+    yield from results
 
 
 # TODO be specific about the type of data being added
